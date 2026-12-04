@@ -19,10 +19,10 @@ function purposeFor(scope,key=''){
  if(/container_detail|statuses\/(extend|show|repost)/.test(scope))return PURPOSE_SECTIONS[4];return PURPOSE_SECTIONS[11];
 }
 const purposeSections=new Map(),purposeAdvanced=new Map();
-for(const name of PURPOSE_SECTIONS){const d=section(name);if(name!=='运行与入口'){const p=document.createElement('p');p.textContent=name==='高级兼容'?'内容清理：开启=屏蔽/清理；父级处理控制整页响应。兼容行为另行标注，不代表屏蔽单个模块。':'开启=屏蔽/隐藏；关闭=保留。';d.append(p);}d.dataset.purpose=name;d.open=['运行与入口','我的'].includes(name);purposeSections.set(name,d);purposeAdvanced.set(name,purposeSections.get('高级兼容')||d);}
-const advancedRoot=purposeSections.get('高级兼容');advancedRoot.className='source-advanced';
-for(const name of PURPOSE_SECTIONS)purposeAdvanced.set(name,advancedRoot);
-const compatibilityBox=document.createElement('details'),compatibilityTitle=document.createElement('summary');compatibilityTitle.textContent='非屏蔽兼容行为 · 开启=执行所述改写';compatibilityBox.append(compatibilityTitle);advancedRoot.append(compatibilityBox);function editorBox(scope,key,advanced=false){if(NON_BLOCK_SOURCE.has(key))return compatibilityBox;return advanced?advancedRoot:purposeSections.get(purposeFor(scope,key));}
+for(const name of PURPOSE_SECTIONS){const d=section(name);d.dataset.purpose=name;purposeSections.set(name,d);if(name!=='运行与入口'){const p=document.createElement('p');p.className='group-footer';p.textContent=name==='高级兼容'?'父级处理控制整页响应；源配置的具体位置待确认。兼容行为独立分组，非屏蔽开关。':'屏蔽开关：开启=屏蔽/隐藏，关闭=保留。';d.append(p);}}
+const advancedRoot=purposeSections.get('高级兼容');
+const compatibilityBox=document.createElement('section'),compatibilityTitle=document.createElement('h3');compatibilityBox.className='compatibility-box';compatibilityTitle.textContent='兼容行为 · 非屏蔽开关';compatibilityBox.append(compatibilityTitle);advancedRoot.append(compatibilityBox);
+const scalarGroups=new Map();function editorBox(scope,key,advanced=false){if(NON_BLOCK_SOURCE.has(key))return compatibilityBox;const owner=advanced?advancedRoot:purposeSections.get(purposeFor(scope,key));if(!scalarGroups.has(owner)){const box=document.createElement('section'),h=document.createElement('h3');box.className='group';h.textContent=owner===advancedRoot?'父级处理与源配置':'功能设置';box.append(h);owner.append(box);scalarGroups.set(owner,box);}return scalarGroups.get(owner);}
 function inactiveRoutes(c){return Object.keys(LEGACY_NAMES).filter(k=>!['enabled','injectSettingsEntry','avatarCleanup','feedCleanup','voteCleanup'].includes(k)&&c[k]===false)}
 function dependencySummary(c){const off=[];if(!c.enabled)off.push('增强总开关关闭');for(const k of inactiveRoutes(c))off.push(legacyLabel(k)+'关闭');if(!c.custom.retain__2_messageflow_notice_393)off.push('消息反馈菜单需在高级兼容保留推广父卡片');return off.length?'生效提示：'+off.join('；'):'';}
 function draftConfig(){const c={...cfg,custom:{...cfg.custom}};for(const x of widgets())if(x.dataset.custom==='true')c.custom[x.dataset.k]=fromChecked(x.dataset.k,x.checked,true);else c[x.dataset.k]=fromChecked(x.dataset.k,x.checked);return c;}

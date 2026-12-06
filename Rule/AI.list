@@ -1,4 +1,7 @@
-# ConnersHua
+# 上游：ConnersHua / RuleGo · GenAI（按服务标注原文件）
+# https://github.com/ConnersHua/RuleGo/tree/b45a40cac308018f2ae221d506a58f3d594d6e8a/Surge/Ruleset/Extra/GenAI
+# Apple Intelligence、OpenRouter、Zed 为原有规则，不在上述目录内。
+
 # Apple Intelligence
 DOMAIN-SUFFIX,smoot.apple.com
 DOMAIN,apple-relay.apple.com
@@ -11,12 +14,22 @@ DOMAIN,gspe1-ssl.ls.apple.com
 DOMAIN-SUFFIX,apps.mzstatic.com
 
 # Anthropic
+# 上游：Anthropic.list
 # > Claude
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN,anthropic.auth0.com
+DOMAIN,anthropic.com.cdn.cloudflare.net
+DOMAIN,anthropic-com.ghost.io
+DOMAIN,servd-anthropic-website.b-cdn.net
 
 # OpenAI
+# 上游：OpenAI.list
 # > ChatGPT
 DOMAIN-SUFFIX,chat.com
 DOMAIN-SUFFIX,chatgpt.com
@@ -35,10 +48,12 @@ DOMAIN-KEYWORD,openaicom
 DOMAIN-SUFFIX,openrouter.ai
 
 # Cloudflare
+# 上游：Cloudflare.list
 # > AI Gateway
 DOMAIN,gateway.ai.cloudflare.com
 
 # Cursor
+# 上游：Cursor.list
 DOMAIN-SUFFIX,cursor-cdn.com
 DOMAIN-SUFFIX,cursor.com
 DOMAIN-SUFFIX,cursor.sh
@@ -48,6 +63,7 @@ DOMAIN-SUFFIX,cursorapi.com
 DOMAIN-SUFFIX,zed.dev
 
 # Google
+# 上游：Google.list
 # > AI Studio
 DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,makersuite.google.com
@@ -67,22 +83,31 @@ DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN,ai.google.dev
 DOMAIN,bard.google.com
 DOMAIN,gemini.google.com
+DOMAIN-KEYWORD,geminiweb-pa.clients
+DOMAIN,robinfrontend-pa.googleapis.com
 # > NotebookLM
 DOMAIN-KEYWORD,notebooklm.google
 # > Search Labs
 DOMAIN-KEYWORD,labs.google
 
 # Groq
+# 上游：Groq.list
 DOMAIN-SUFFIX,groq.com
 
 # JetBrains AI
+# 上游：JetBrains.list
 DOMAIN-SUFFIX,grazie.ai
 
 # Meta
+# 上游：Meta.list
 DOMAIN-SUFFIX,meta.ai
 DOMAIN,imagine.meta.com
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-WILDCARD,scontent-*.xx.fbcdn.net
+DOMAIN,graph.facebook.com
 
 # Microsoft
+# 上游：Microsoft.list
 # > Copilot
 DOMAIN,copilot.microsoft.com
 DOMAIN,sydney.bing.com
@@ -91,16 +116,19 @@ DOMAIN,www.bing.com
 DOMAIN-SUFFIX,githubcopilot.com
 
 # Perplexity
+# 上游：Perplexity.list
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,pplx.ai
 DOMAIN,pplx-res.cloudinary.com
 
 # xAI
+# 上游：xAI.list
 DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,x.ai
 
 # Doubao
-# > Doubao Dola
+# 上游：Cici.list, Dola.list
+# > Doubao Cici / Dola
 DOMAIN-SUFFIX,cici.com,extended-matching
 DOMAIN-SUFFIX,ciciai.com,extended-matching
 DOMAIN-SUFFIX,dola.com,extended-matching

@@ -283,7 +283,7 @@
     const html = rows.map(function (r) {
       const name = r.name.split(' / ')[0];
       return '<b>' + esc(name) + '</b>' + ' [' + (r.region ? esc(r.region) : '?') + ']' + '：网页 ' + format(r.web) + ' · API ' + format(r.api) + (r.supplement ? ' <font color="#a86b00" size="1">' + esc(r.supplement) + '</font>' : '');
-    }).join('<br/><br/>') + '<br/><br/><font color="#6959CD">节点 ➟ ' + esc(all[1]) + '</font><br/><font color="#888888" size="2">可达 ≠ 解锁；[地区]Gemini 来自 Google 网页，<br/>其余来自网页 CDN；? 未知。补诊仅添拒绝证据。<br/>API 出口及账号/模型资格未测。<br/>v1.2.0 · ' + ((Date.now() - start) / 1000).toFixed(1) + ' 秒</font>';
+    }).join('<br/><br/>') + '<br/><br/><font color="#6959CD">节点 ➟ ' + esc(all[1]) + '</font>';
     end(html);
   }
   // 仅供离线回归测试；QX 环境不设置此变量。

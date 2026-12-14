@@ -79,7 +79,7 @@ const url=$request.url||'';
 const p=/^https:\/\/([^/?#]+)(\/[^?#]*)?(?:\?[^#]*)?$/.exec(url);
 const local=/^http:\/\/127\.0\.0\.1:9999(\/minis-xhs-test\/settings(?:\/config)?)$/.exec(url);
 const backendPath=local?.[1] || (!p && ($request.path===base || $request.path===base+'/config') ? $request.path : undefined);
-const webPath=p?.[1]==='www.xiaohongshu.com'&&(url===webOrigin+base||url===webOrigin+base+'/config') ? p[2] : undefined;
+const webPath=p?.[1]==='www.xiaohongshu.com'&&((p[2]===base&&/^(?:\?(?:isUnicomKing|themeType|sid|isOverseaData|isOverseaRegister|geoZone|countryCode|lang|xhs-statusbar-height|clientsource|platform)=[^&#\x00-\x20]*(?:&(?:isUnicomKing|themeType|sid|isOverseaData|isOverseaRegister|geoZone|countryCode|lang|xhs-statusbar-height|clientsource|platform)=[^&#\x00-\x20]*)*)?$/.test(url.slice((webOrigin+base).length)))||url===webOrigin+base+'/config') ? p[2] : undefined;
 if(backendPath||webPath) {
   try {$done(route(webPath||backendPath,$request,webPath?webOrigin:'http://127.0.0.1:9999'));} catch(e) {$done(reply('500 Internal Server Error',{ok:false,error:'本地配置不可用，请检查脚本和配置'}));}
 } else {

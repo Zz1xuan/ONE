@@ -16,8 +16,8 @@
   },
   "artifacts": {
     "wb-enhanced-v2.js": {
-      "bytes": 183518,
-      "sha256": "48f7b2042e560eaac167d0f2e292e4fda497c2fbe00850f43f1e4d33970ab946"
+      "bytes": 183127,
+      "sha256": "e76d90b667df07d2c3dcbe6be3207355070f5df9f020fb782a5b3b81bd345916"
     },
     "settings-api-v2.js": {
       "bytes": 254818,
